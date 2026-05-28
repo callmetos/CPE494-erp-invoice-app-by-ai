@@ -1,16 +1,27 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.views.decorators.http import require_POST
+from django.core.paginator import Paginator
 
 from .models import Customer
 from .forms import CustomerForm
 
-def list_placeholder(request):
+def customer_list(request):
     """
-    Renders a placeholder page for the customer list view.
-    The real list view will be implemented in a future sprint.
+    Renders the paginated list of customers.
+    Displays customer code, name, email, and phone.
+    Supports pagination with 50 customers per page.
     """
-    return render(request, 'customers/list_placeholder.html')
+    customer_list = Customer.objects.all().order_by('code')
+    paginator = Paginator(customer_list, 50)  # Show 50 customers per page
+
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+
+    context = {
+        'object_list': page_obj,
+    }
+    return render(request, 'customers/customer_list.html', context)
 
 def customer_create(request):
     """
