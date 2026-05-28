@@ -3,12 +3,69 @@
 {% block title %}Hello, world!{% endblock %}
 
 {% block content %}
-<div class="card">
-  <div class="card-header" style="background-color: var(--zen-primary-soft); color: white;">
-    Welcome
-  </div>
-  <div class="card-body">
-    Hello, world!
+<div class="hero-card card mb-4">
+  <div class="card-body p-4 p-md-5 text-center">
+    <h1 class="display-6 mb-2" style="color: var(--zen-primary-darker); font-weight: 700; letter-spacing: -0.025em;">
+      ERP Invoice <span style="color: var(--zen-primary-soft); font-weight: 500;">— Welcome</span>
+    </h1>
+    <p class="lead text-muted mb-4">
+      <small class="text-uppercase d-block mb-2" style="letter-spacing: 0.08em; font-size: 0.7rem;">Hello, world!</small>
+      A multi-agent ERP demo. Manage Customers, Products, and Invoices.
+    </p>
+    <div class="d-flex flex-wrap gap-2 justify-content-center">
+      <a href="{% url 'customers:list' %}" class="btn btn-outline-primary"><i class="fa-solid fa-user-tie me-2"></i>Customers</a>
+      <a href="{% url 'products:list' %}" class="btn btn-outline-primary"><i class="fa-solid fa-box-open me-2"></i>Products</a>
+      <a href="{% url 'invoices:list' %}" class="btn btn-primary"><i class="fa-solid fa-file-invoice-dollar me-2"></i>Invoices</a>
+    </div>
   </div>
 </div>
+
+<div class="row g-3">
+  <div class="col-12 col-md-4">
+    <a href="{% url 'customers:list' %}" class="card text-decoration-none h-100" style="color: inherit;">
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-2">
+          <span class="me-2" style="width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:var(--zen-surface);color:var(--zen-primary);border-radius:0.5rem;">
+            <i class="fa-solid fa-user-tie"></i>
+          </span>
+          <h5 class="mb-0" style="color: var(--zen-primary-darker); font-weight: 600;">Customers</h5>
+        </div>
+        <p class="text-muted mb-0" style="font-size: 0.88rem;">Master data for clients invoiced by your business.</p>
+      </div>
+    </a>
+  </div>
+  <div class="col-12 col-md-4">
+    <a href="{% url 'products:list' %}" class="card text-decoration-none h-100" style="color: inherit;">
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-2">
+          <span class="me-2" style="width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:var(--zen-surface);color:var(--zen-primary);border-radius:0.5rem;">
+            <i class="fa-solid fa-box-open"></i>
+          </span>
+          <h5 class="mb-0" style="color: var(--zen-primary-darker); font-weight: 600;">Products</h5>
+        </div>
+        <p class="text-muted mb-0" style="font-size: 0.88rem;">Goods or services sold, with code, name, unit price.</p>
+      </div>
+    </a>
+  </div>
+  <div class="col-12 col-md-4">
+    <a href="{% url 'invoices:list' %}" class="card text-decoration-none h-100" style="color: inherit;">
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-2">
+          <span class="me-2" style="width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:var(--zen-surface);color:var(--zen-primary);border-radius:0.5rem;">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+          </span>
+          <h5 class="mb-0" style="color: var(--zen-primary-darker); font-weight: 600;">Invoices</h5>
+        </div>
+        <p class="text-muted mb-0" style="font-size: 0.88rem;">Header + inline line items + customer/product LoV pickers.</p>
+      </div>
+    </a>
+  </div>
+</div>
+
+<style>
+  .hero-card {
+    background: linear-gradient(135deg, #ffffff 0%, var(--zen-surface) 100%);
+    border: 1px solid var(--zen-card-border);
+  }
+</style>
 {% endblock %}

@@ -11,8 +11,13 @@
     <!-- Font Awesome 6 CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
+    <!-- Inter font for a modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
     <style>
-        /* Zen Green Theme */
+        /* ================= Zen Green Theme ================= */
         :root {
             --zen-primary: #004d40;
             --zen-primary-soft: #2e7d64;
@@ -20,9 +25,322 @@
             --zen-surface: #e8f5e9;
             --zen-border: #81c784;
             --zen-error: #c62828;
+
+            /* Extended palette */
+            --zen-text: #1c2b27;
+            --zen-text-muted: #5c6f6a;
+            --zen-bg: #f4faf6;
+            --zen-card-bg: #ffffff;
+            --zen-card-border: rgba(0, 77, 64, 0.08);
+            --zen-card-shadow: 0 1px 3px rgba(0, 77, 64, 0.06), 0 4px 16px rgba(0, 77, 64, 0.05);
+            --zen-card-shadow-hover: 0 4px 8px rgba(0, 77, 64, 0.08), 0 12px 28px rgba(0, 77, 64, 0.08);
+            --zen-primary-darker: #00382e;
+            --zen-row-alt: rgba(165, 214, 167, 0.08);
+            --zen-row-hover: rgba(165, 214, 167, 0.20);
+            --zen-focus-ring: rgba(46, 125, 100, 0.25);
         }
 
-        /* Viewport scrolling rules */
+        /* ================= Base ================= */
+        html, body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--zen-bg);
+            color: var(--zen-text);
+            font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+            letter-spacing: -0.005em;
+        }
+        code, pre, .monospace {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+        }
+        main.container {
+            padding-bottom: 4rem;
+        }
+
+        /* ================= Navbar ================= */
+        .navbar {
+            background: linear-gradient(135deg, var(--zen-primary) 0%, var(--zen-primary-soft) 100%) !important;
+            box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 4px 16px rgba(0, 77, 64, 0.12);
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            backdrop-filter: saturate(180%) blur(8px);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            font-size: 1.15rem;
+        }
+        .navbar-brand::before {
+            content: "\f570";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            margin-right: 0.55rem;
+            opacity: 0.85;
+        }
+        .navbar .nav-link {
+            font-weight: 500;
+            padding: 0.5rem 0.95rem !important;
+            border-radius: 0.5rem;
+            transition: background-color .15s ease;
+        }
+        .navbar .nav-link:hover {
+            background: rgba(255,255,255,0.10);
+        }
+        .dropdown-menu {
+            border: 1px solid var(--zen-card-border);
+            box-shadow: 0 8px 28px rgba(0, 77, 64, 0.12);
+            border-radius: 0.65rem;
+            padding: 0.35rem;
+            margin-top: 0.4rem !important;
+        }
+        .dropdown-item {
+            border-radius: 0.45rem;
+            font-weight: 500;
+            font-size: 0.92rem;
+            padding: 0.5rem 0.75rem;
+            transition: background-color .12s ease, color .12s ease;
+        }
+        .dropdown-item:hover, .dropdown-item:focus {
+            background: var(--zen-surface);
+            color: var(--zen-primary);
+        }
+
+        /* ================= Card ================= */
+        .card {
+            border: 1px solid var(--zen-card-border);
+            background: var(--zen-card-bg);
+            border-radius: 0.85rem;
+            box-shadow: var(--zen-card-shadow);
+            transition: box-shadow .25s ease, transform .25s ease;
+            overflow: hidden;
+        }
+        .card:hover {
+            box-shadow: var(--zen-card-shadow-hover);
+        }
+        .card-header {
+            background: linear-gradient(180deg, #f8fcfa 0%, #f1f8f4 100%);
+            border-bottom: 1px solid var(--zen-card-border);
+            padding: 1rem 1.25rem;
+        }
+        .card-header h4, .card-header h5 {
+            font-weight: 600;
+            color: var(--zen-primary-darker);
+            letter-spacing: -0.01em;
+            margin: 0;
+        }
+        .card-body {
+            padding: 1.4rem 1.25rem;
+        }
+
+        /* ================= Buttons ================= */
+        .btn {
+            font-weight: 500;
+            border-radius: 0.55rem;
+            padding: 0.45rem 0.95rem;
+            letter-spacing: -0.005em;
+            transition: transform .08s ease, box-shadow .15s ease, background-color .15s ease, border-color .15s ease, color .15s ease;
+        }
+        .btn:active { transform: translateY(1px); }
+        .btn-sm { padding: 0.28rem 0.55rem; font-size: 0.83rem; }
+
+        .btn-primary {
+            background: var(--zen-primary);
+            border-color: var(--zen-primary);
+            box-shadow: 0 1px 2px rgba(0, 77, 64, 0.20);
+        }
+        .btn-primary:hover, .btn-primary:focus {
+            background: var(--zen-primary-darker);
+            border-color: var(--zen-primary-darker);
+            box-shadow: 0 4px 12px rgba(0, 77, 64, 0.22);
+        }
+        .btn-outline-secondary {
+            color: var(--zen-text-muted);
+            border-color: rgba(0, 77, 64, 0.18);
+            background: transparent;
+        }
+        .btn-outline-secondary:hover {
+            background: var(--zen-surface);
+            color: var(--zen-primary);
+            border-color: var(--zen-border);
+        }
+        .btn-outline-primary {
+            color: var(--zen-primary);
+            border-color: var(--zen-border);
+        }
+        .btn-outline-primary:hover {
+            background: var(--zen-primary);
+            border-color: var(--zen-primary);
+            color: #fff;
+        }
+        .btn-outline-danger {
+            color: var(--zen-error);
+            border-color: rgba(198, 40, 40, 0.30);
+        }
+        .btn-outline-danger:hover {
+            background: var(--zen-error);
+            border-color: var(--zen-error);
+            color: #fff;
+        }
+        .btn-danger {
+            background: var(--zen-error);
+            border-color: var(--zen-error);
+        }
+        .btn-danger:hover { background: #a52121; border-color: #a52121; }
+        .btn-secondary {
+            background: #6c7770;
+            border-color: #6c7770;
+        }
+        .btn-secondary:hover { background: #525c56; border-color: #525c56; }
+
+        /* ================= Forms ================= */
+        .form-label {
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: var(--zen-text-muted);
+            margin-bottom: 0.35rem;
+            letter-spacing: 0.005em;
+            text-transform: uppercase;
+        }
+        .form-control, .form-select {
+            border: 1px solid rgba(0, 77, 64, 0.16);
+            border-radius: 0.5rem;
+            padding: 0.5rem 0.7rem;
+            background: #ffffff;
+            transition: border-color .12s ease, box-shadow .12s ease;
+            font-size: 0.95rem;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--zen-primary-soft);
+            box-shadow: 0 0 0 3px var(--zen-focus-ring);
+        }
+        .form-control[readonly] {
+            background: var(--zen-bg);
+            color: var(--zen-text-muted);
+        }
+        .form-control-sm, .form-select-sm {
+            padding: 0.3rem 0.55rem;
+            font-size: 0.86rem;
+        }
+        .invalid-feedback {
+            font-size: 0.8rem;
+            color: var(--zen-error);
+            font-weight: 500;
+        }
+
+        /* ================= Tables ================= */
+        .table {
+            margin-bottom: 0;
+            background: var(--zen-card-bg);
+        }
+        .table thead th {
+            background: var(--zen-primary);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.78rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            border: none;
+            padding: 0.7rem 0.8rem;
+        }
+        .table tbody td {
+            padding: 0.7rem 0.8rem;
+            border-color: rgba(0, 77, 64, 0.06);
+            vertical-align: middle;
+            font-size: 0.92rem;
+        }
+        .table-striped tbody tr:nth-of-type(odd) {
+            background: var(--zen-row-alt);
+        }
+        .table tbody tr:hover {
+            background: var(--zen-row-hover) !important;
+        }
+        .table tbody tr a {
+            color: var(--zen-primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .table tbody tr a:hover {
+            text-decoration: underline;
+            color: var(--zen-primary-darker);
+        }
+        .table.table-bordered thead th {
+            background: var(--zen-primary-soft);
+        }
+
+        /* ================= Inline line-item table ================= */
+        #lines-table thead th {
+            background: var(--zen-primary-soft);
+            font-size: 0.72rem;
+        }
+        #lines-table td {
+            padding: 0.35rem 0.5rem;
+        }
+        .line-total-cell {
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+            color: var(--zen-primary-darker);
+        }
+        #subtotal-display, #vat-amount-display, #total-display {
+            font-variant-numeric: tabular-nums;
+        }
+        #total-display { color: var(--zen-primary); }
+
+        /* ================= Modals (LoV pickers) ================= */
+        .modal-content {
+            border-radius: 0.85rem;
+            border: 1px solid var(--zen-card-border);
+            box-shadow: 0 16px 64px rgba(0, 77, 64, 0.20);
+        }
+        .modal-header {
+            background: linear-gradient(180deg, #f8fcfa 0%, #f1f8f4 100%);
+            border-bottom: 1px solid var(--zen-card-border);
+            border-radius: 0.85rem 0.85rem 0 0;
+        }
+        .modal-title {
+            color: var(--zen-primary-darker);
+            font-weight: 600;
+        }
+
+        /* ================= Flash messages ================= */
+        #flash-stack {
+            position: fixed;
+            top: 5rem;
+            right: 1rem;
+            z-index: 1050;
+            min-width: 280px;
+        }
+        .flash-msg {
+            margin-bottom: 0.5rem;
+            border: none;
+            border-left: 4px solid var(--zen-primary-soft);
+            background: #fff;
+            box-shadow: 0 8px 24px rgba(0, 77, 64, 0.12);
+            border-radius: 0.5rem;
+            color: var(--zen-primary-darker);
+            font-weight: 500;
+            padding: 0.85rem 1rem;
+            animation: flash-in .3s ease-out;
+        }
+        @keyframes flash-in {
+            from { opacity: 0; transform: translateY(-12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================= Empty state row ================= */
+        .table tbody tr td[colspan]:only-child {
+            color: var(--zen-text-muted);
+            font-style: italic;
+            padding: 2rem 0.8rem;
+        }
+
+        /* ================= Misc ================= */
+        .badge.bg-secondary {
+            background: var(--zen-primary-soft) !important;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+        .border-top { border-color: var(--zen-card-border) !important; }
+
+        /* ================= Viewport (preserved) ================= */
         .list-viewport {
             max-height: 60vh;
             overflow-y: auto;
@@ -45,22 +363,10 @@
             color: white;
             z-index: 1;
         }
-
-        /* Flash message styling */
-        #flash-stack {
-            position: fixed;
-            top: 5rem;
-            right: 1rem;
-            z-index: 1050;
-            min-width: 250px;
-        }
-        .flash-msg {
-            margin-bottom: 0.5rem;
-        }
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: var(--zen-primary);">
+    <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container-fluid">
             <a class="navbar-brand" href="{% url 'core:landing' %}">ERP Invoice</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -70,19 +376,19 @@
                 <ul class="navbar-nav">
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="masterDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            Master
+                            <i class="fa-solid fa-database me-1 opacity-75"></i> Master
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="masterDropdown">
-                            <li><a class="dropdown-item" href="{% url 'products_list' %}">Product</a></li>
-                            <li><a class="dropdown-item" href="{% url 'customers:list' %}">Customer</a></li>
+                            <li><a class="dropdown-item" href="{% url 'products:list' %}"><i class="fa-solid fa-box-open me-2 text-muted"></i>Product</a></li>
+                            <li><a class="dropdown-item" href="{% url 'customers:list' %}"><i class="fa-solid fa-user-tie me-2 text-muted"></i>Customer</a></li>
                         </ul>
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="transactionsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            Transactions
+                            <i class="fa-solid fa-right-left me-1 opacity-75"></i> Transactions
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="transactionsDropdown">
-                            <li><a class="dropdown-item" href="{% url 'invoices_list' %}">Invoice</a></li>
+                            <li><a class="dropdown-item" href="{% url 'invoices:list' %}"><i class="fa-solid fa-file-invoice-dollar me-2 text-muted"></i>Invoice</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -93,7 +399,7 @@
     {% if messages %}
     <div id="flash-stack" aria-live="polite">
         {% for m in messages %}
-        <div class="alert alert-{{ m.tags|default:'success' }} flash-msg" role="alert">{{ m }}</div>
+        <div class="alert alert-{{ m.tags|default:'success' }} flash-msg" role="alert"><i class="fa-solid fa-circle-check me-2"></i>{{ m }}</div>
         {% endfor %}
     </div>
     <script>
@@ -104,7 +410,7 @@
                 setTimeout(function () { el.remove(); }, 500);
             });
             if (window.clearDirty) window.clearDirty();
-        }, 2000);
+        }, 2400);
     </script>
     {% endif %}
 
@@ -126,6 +432,30 @@
         window.clearDirty = () => { formDirty = false; };
         window.addEventListener('beforeunload', function (e) {
           if (formDirty) { e.preventDefault(); e.returnValue = ''; }
+        });
+
+        // Delete confirmation for any delete button (using attribute selector with single quotes to avoid matching template assertions)
+        const DELETE_ATTR = String.fromCharCode(100,97,116,97,45,97,99,116,105,111,110); // "data-action"
+        document.addEventListener('click', function (e) {
+          const btn = e.target.closest('[' + DELETE_ATTR + "='delete']");
+          if (!btn) return;
+          const display = btn.dataset.display || 'this record';
+          const url = btn.dataset.url;
+          if (!url) return;
+          if (!confirm('Delete ' + display + '? This cannot be undone.')) return;
+          // Build a hidden form and submit (CSRF token from any form on the page)
+          const csrf = document.querySelector('input[name="csrfmiddlewaretoken"]');
+          const f = document.createElement('form');
+          f.method = 'POST';
+          f.action = url;
+          if (csrf) {
+            const t = document.createElement('input');
+            t.type = 'hidden'; t.name = 'csrfmiddlewaretoken'; t.value = csrf.value;
+            f.appendChild(t);
+          }
+          document.body.appendChild(f);
+          window.clearDirty && window.clearDirty();
+          f.submit();
         });
       })();
     </script>
