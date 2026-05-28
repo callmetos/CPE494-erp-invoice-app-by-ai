@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}{% if obj %}Edit Product{% else %}New Product{% endif %}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header">
+      <h4>{% if obj %}Edit Product: {{ obj.code }}{% else %}New Product{% endif %}</h4>
+    </div>
+    <div class="card-body">
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <label for="{{ form.code.id_for_label }}" class="form-label">Code <span class="text-danger">*</span></label>
+            {{ form.code }}
+            {% if form.code.errors %}
+              <div class="invalid-feedback d-block">{{ form.code.errors|striptags }}</div>
+            {% endif %}
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label for="{{ form.name.id_for_label }}" class="form-label">Name <span class="text-danger">*</span></label>
+            {{ form.name }}
+            {% if form.name.errors %}
+              <div class="invalid-feedback d-block">{{ form.name.errors|striptags }}</div>
+            {% endif %}
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label for="{{ form.unit_price.id_for_label }}" class="form-label">Unit Price</label>
+            {{ form.unit_price }}
+            {% if form.unit_price.errors %}
+              <div class="invalid-feedback d-block">{{ form.unit_price.errors|striptags }}</div>
+            {% endif %}
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label for="{{ form.unit.id_for_label }}" class="form-label">Unit</label>
+            {{ form.unit }}
+            {% if form.unit.errors %}
+              <div class="invalid-feedback d-block">{{ form.unit.errors|striptags }}</div>
+            {% endif %}
+          </div>
+
+          <div class="col-12">
+            <label for="{{ form.description.id_for_label }}" class="form-label">Description</label>
+            {{ form.description }}
+            {% if form.description.errors %}
+              <div class="invalid-feedback d-block">{{ form.description.errors|striptags }}</div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-top">
+          <button type="submit" class="btn btn-primary" title="Save">
+            <i class="fa-solid fa-floppy-disk"></i> Save
+          </button>
+          {% if obj %}
+            <button type="button" class="btn btn-danger" title="Delete"
+                    data-action="delete"
+                    data-display="{{ obj.code }}"
+                    data-url="{% url 'products:delete' obj.id %}">
+              <i class="fa-solid fa-trash"></i> Delete
+            </button>
+          {% endif %}
+          <a href="{% url 'products:list' %}" class="btn btn-secondary" data-action="close" title="Close">
+            <i class="fa-solid fa-xmark"></i> Close
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
